@@ -1,0 +1,11 @@
+{
+  "productName": "WithdrawDossier Local",
+  "version": "1.0.1",
+  "market": "GLOBAL",
+  "hostingTrack": "track-a-github-pages",
+  "githubPagesUrl": "https://deepfundai.github.io/site-withdrawdossier/",
+  "prodUrlReserved": "https://withdrawdossier.deepfundai.com/",
+  "salesEnabled": false,
+  "checkoutEnabled": false,
+  "storeSubmitted": false
+}

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <title>Install MV3 Extension | WithdrawDossier Local</title>
+  <meta name="description" content="Install the 100% local WithdrawDossier Local Chrome/Edge MV3 side panel extension with zero default host_permissions and connect-src 'none'.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../"><span class="brand-dot"></span>WithdrawDossier Local</a>
+      <nav class="nav-links">
+        <a href="../">Interactive Workbench</a>
+        <a href="../eu-2023-2673-guide/">EU 2023/2673 &amp; BGB Guide</a>
+        <a class="active" href="./">Install Extension</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill">ZERO DEFAULT HOST_PERMISSIONS &middot; CONNECT-SRC 'NONE'</span>
+      <h1>Install WithdrawDossier Local (Chrome &amp; Edge MV3)</h1>
+      <p>Run 100% offline EU 2023/2673 Art. 11a, <code>&sect; 356a BGB</code> Widerrufsbutton, and <code>&sect; 312k BGB</code> K&uuml;ndigungsbutton DOM pre-checks directly from the browser side panel.</p>
+      <div class="notice-banner">
+        <strong>Pre-Launch Status:</strong> Store submission and paid checkout are disabled in <code>v1.0.1</code> (<code>salesEnabled: false</code>, <code>checkoutEnabled: false</code>, <code>storeSubmitted: false</code>).
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>4-Step Local Unpacked Installation</h2>
+      <ol>
+        <li>Extract <code>withdrawdossier-local-v1.0.1-store.zip</code> into a permanent local directory.</li>
+        <li>Open <code>chrome://extensions</code> or <code>edge://extensions</code> and enable <strong>Developer mode</strong>.</li>
+        <li>Click <strong>Load unpacked</strong> and select the extracted folder containing <code>manifest.json</code>.</li>
+        <li>Open any EU/DE e-commerce storefront or withdrawal/cancellation page, click the <strong>WithdrawDossier Local</strong> toolbar icon to open the side panel, choose <strong>EN</strong> or <strong>DE</strong> report language, and click <strong>Scan Active Page</strong>.</li>
+      </ol>
+    </section>
+
+    <section class="card">
+      <h2>Privacy &amp; Least-Privilege Architecture</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Zero Default Host Access</h3>
+          <p class="sub"><code>manifest.json</code> ships with <code>host_permissions: []</code> and strictly <code>["activeTab", "scripting", "sidePanel", "storage"]</code>. Active-tab scans inspect only the page you explicitly trigger.</p>
+        </div>
+        <div class="card">
+          <h3>Optional Single-Origin Access (1-Click Revoke)</h3>
+          <p class="sub"><code>optional_host_permissions</code> is requested only for the active site's exact origin when you run same-origin batch verification or fetch a same-origin PNG/JPEG agency logo, and can be revoked in one click.</p>
+        </div>
+        <div class="card">
+          <h3>Strict CSP &amp; Bundled pdf-lib</h3>
+          <p class="sub">Extension pages enforce <code>script-src 'self'; object-src 'none'; connect-src 'none'</code>. All EN/DE A4 PDF rendering runs locally via bundled MIT <code>pdf-lib</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Mandatory Non-Legal Scope</h3>
+          <p class="sub">Frontend DOM &amp; entry-point reachability technical pre-check ONLY. Does NOT verify backend durable-medium email receipts and is NOT legal advice under the German <em>Rechtsdienstleistungsgesetz (RDG)</em>.</p>
+        </div>
+      </div>
+      <div class="hero-cta mt-18">
+        <a class="btn btn-primary" href="../">Try Online Workbench (Offline in Browser)</a>
+        <a class="btn" href="../eu-2023-2673-guide/">Read EU 2023/2673 &amp; BGB Guide</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">WithdrawDossier Local v1.0.1 &middot; Frontend DOM Technical Pre-Check Only &middot; NOT Legal Advice under the German RDG.</div></footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+WithdrawDossier Local v1.0.1 -- Third-Party Software Notices
+
+This extension and companion static workbench bundle the following unmodified third-party library locally (zero CDN or remote script loading):
+
+1. pdf-lib v1.17.1
+   - File: vendor/pdf-lib.min.js
+   - License: MIT License (full text in vendor/pdf-lib-LICENSE.txt)
+   - Upstream: https://github.com/Hopding/pdf-lib
+   - Usage: 100% client-side deterministic A4 PDF dossier rendering (EN & DE WinAnsi) with zero outbound network requests.

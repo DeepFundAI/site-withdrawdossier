@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://deepfundai.github.io/site-withdrawdossier/sitemap.xml

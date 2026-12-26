@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <title>EU 2023/2673 &amp; BGB Reference Guide | WithdrawDossier Local</title>
+  <meta name="description" content="Technical DOM pre-check reference for EU Directive (EU) 2023/2673 Article 11a (mandatory 19 June 2026), German § 356a BGB Widerrufsbutton, and § 312k BGB Kündigungsbutton.">
+  <link rel="icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../"><span class="brand-dot"></span>WithdrawDossier Local</a>
+      <nav class="nav-links">
+        <a href="../">Interactive Workbench</a>
+        <a class="active" href="./">EU 2023/2673 &amp; BGB Guide</a>
+        <a href="../install/">Install Extension</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill">STATUTORY TECHNICAL REFERENCE &middot; MANDATORY 19 JUNE 2026</span>
+      <h1>EU Directive (EU) 2023/2673 Art. 11a &amp; German <code>&sect; 356a</code> / <code>&sect; 312k BGB</code></h1>
+      <p>How WithdrawDossier Local maps frontend DOM signals, computed visibility, WCAG contrast, two-step confirmation forms, and retention barriers to 12 deterministic technical checks (<code>WD-01</code>&ndash;<code>WD-12</code>).</p>
+      <div class="notice-banner">
+        <strong>Scope Boundary (EN / DE):</strong> Frontend DOM &amp; entry-point reachability technical pre-check ONLY. Does NOT verify backend durable-medium email receipts (<code>Art. 11a(4)</code> / <code>&sect; 356a Abs. 4</code> / <code>&sect; 312k Abs. 4 BGB</code>) and is NOT legal advice under the German <em>Rechtsdienstleistungsgesetz (RDG)</em>.
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section class="card">
+      <h2>Three Core Statutory Anchors</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>EU Directive (EU) 2023/2673 (Art. 11a)</h3>
+          <p class="sub">Amends Directive 2011/83/EU; mandatory across EU Member States from <strong>19 June 2026</strong>. Requires an easily accessible, continuously available online withdrawal function labeled <code>"withdraw from contract here"</code> (or unambiguous equivalent), an identification-only form, and a <code>"confirm withdrawal"</code> button.</p>
+        </div>
+        <div class="card">
+          <h3>Germany &sect; 356a BGB (Widerrufsbutton)</h3>
+          <p class="sub">German transposition of the electronic withdrawal function: Step 1 prominent visible control <code>"Vertrag widerrufen"</code> without a login wall, Step 2 identification fields (no mandatory withdrawal reason), Step 3 unambiguous submit button <code>"Widerruf best&auml;tigen"</code>.</p>
+        </div>
+        <div class="card">
+          <h3>Germany &sect; 312k BGB (K&uuml;ndigungsbutton)</h3>
+          <p class="sub">Applies to paid continuing consumer contracts (subscriptions / <em>Dauerschuldverh&auml;ltnisse</em>): Step 1 direct visible entry <code>"Vertr&auml;ge hier k&uuml;ndigen"</code> without login gate, Step 2 confirmation page with ordinary/extraordinary type, effective date, and <code>"jetzt k&uuml;ndigen"</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>12 Deterministic DOM Pre-Check Rules (WD-01 &ndash; WD-12)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Rule</th><th>Severity</th><th>Statutory Anchor</th><th>What the Local DOM Scanner Checks</th></tr></thead>
+          <tbody>
+            <tr><td><code>WD-01</code></td><td><span class="tag tag-critical">CRITICAL</span></td><td>Art. 11a 2023/2673 &middot; &sect; 356a BGB</td><td>Visible <code>"Vertrag widerrufen"</code> / <code>"Withdraw from contract here"</code> entry across header, footer, or main content (computed visibility filtered).</td></tr>
+            <tr><td><code>WD-02</code></td><td><span class="tag tag-high">HIGH</span></td><td>Art. 11a(2) &middot; &sect; 356a Abs. 1 BGB</td><td>Flags vague labels like <code>"Hilfe"</code>, <code>"Kontakt"</code>, <code>"Retoure"</code>, or <code>"Support"</code> used instead of unambiguous statutory wording.</td></tr>
+            <tr><td><code>WD-03</code></td><td><span class="tag tag-critical">CRITICAL</span></td><td>Art. 11a &middot; &sect; 356a / &sect; 312k BGB</td><td>Detects entry controls routing to <code>/login</code>, <code>/signin</code>, <code>/anmelden</code> or login-wall cues blocking guest accessibility.</td></tr>
+            <tr><td><code>WD-04</code></td><td><span class="tag tag-critical">CRITICAL</span></td><td>Art. 11a(2)-(3) &middot; &sect; 356a Abs. 2 BGB</td><td>Checks withdrawal form for <code>"Widerruf best&auml;tigen"</code> / <code>"Confirm withdrawal"</code> submit control and identification fields.</td></tr>
+            <tr><td><code>WD-05</code></td><td><span class="tag tag-high">HIGH</span></td><td>Art. 9 / 11a &middot; &sect; 355 / &sect; 356a BGB</td><td>Flags <code>required</code> reason select/textarea inputs that conflict with no-reason statutory withdrawal.</td></tr>
+            <tr><td><code>WD-06</code></td><td><span class="tag tag-critical">CRITICAL</span></td><td>&sect; 312k Abs. 2 BGB</td><td>When subscription/recurring cues (<code>Abo</code>, <code>Mitgliedschaft</code>, <code>Subscription</code>, <code>/month</code>, <code>monatlich</code>) appear, checks for visible <code>"Vertr&auml;ge hier k&uuml;ndigen"</code> / <code>"Cancel contract here"</code>.</td></tr>
+            <tr><td><code>WD-07</code></td><td><span class="tag tag-high">HIGH</span></td><td>&sect; 312k Abs. 2 S. 3-4 BGB</td><td>Checks cancellation form for <code>"jetzt k&uuml;ndigen"</code> / <code>"Cancel now"</code> submit label plus contract type &amp; effective date inputs.</td></tr>
+            <tr><td><code>WD-08</code></td><td><span class="tag tag-medium">MEDIUM</span></td><td>&sect; 356a &amp; &sect; 312k BGB</td><td>Flags a single ambiguous button conflating 14-day statutory withdrawal and recurring contract cancellation.</td></tr>
+            <tr><td><code>WD-09</code></td><td><span class="tag tag-high">HIGH</span></td><td>Art. 11a(2) &middot; &sect; 356a / &sect; 312k BGB</td><td>Catches hidden controls (<code>display:none</code>, <code>opacity:0</code>, closed <code>&lt;details&gt;</code>), WCAG contrast &lt; 4.5 (normal) / &lt; 3.0 (large), or font &lt; 11px. Hidden footer fakes never whitewash missing buttons.</td></tr>
+            <tr><td><code>WD-10</code></td><td><span class="tag tag-high">HIGH</span></td><td>Art. 11a &middot; &sect; 312k BGB</td><td>Detects retention offers, confirmshaming copy, or phone/chat-only cancellation barriers.</td></tr>
+            <tr><td><code>WD-11</code></td><td><span class="tag tag-medium">MEDIUM</span></td><td>Art. 11a &middot; &sect; 356a / &sect; 312k BGB</td><td>Flags withdrawal or cancellation controls that only open <code>tel:</code> or <code>mailto:</code> instead of a direct online confirmation flow.</td></tr>
+            <tr><td><code>WD-12</code></td><td><span class="tag tag-low">LOW</span></td><td>Art. 11a(4) &middot; &sect; 356a / &sect; 312k Abs. 4</td><td>Advisory check for front-end mention of immediate durable-medium/email receipt on confirmation pages (backend delivery is out of DOM scope).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Ready to Audit Your Storefront Locally?</h2>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="../">Open Interactive Workbench</a>
+        <a class="btn" href="../install/">Install Local MV3 Extension</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap">WithdrawDossier Local v1.0.1 &middot; Frontend DOM Technical Pre-Check Only &middot; NOT Legal Advice under the German RDG.</div></footer>
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <title>WithdrawDossier Local — EU 2023/2673 &amp; BGB Withdrawal/Cancellation QA</title>
+  <meta name="description" content="100% local Chrome &amp; Edge MV3 DOM pre-check auditor for EU Directive (EU) 2023/2673 Art. 11a (19 June 2026), German § 356a BGB Widerrufsbutton &amp; § 312k BGB Kündigungsbutton with EN/DE white-label PDF &amp; CSV.">
+  <meta property="og:title" content="WithdrawDossier Local — EU 2023/2673 &amp; BGB Withdrawal/Cancellation QA">
+  <meta property="og:description" content="Audit Widerrufsbutton (§ 356a BGB), Kündigungsbutton (§ 312k BGB), WCAG contrast, login walls, and dark patterns locally with EN/DE white-label PDF/CSV.">
+  <meta property="og:image" content="https://deepfundai.github.io/site-withdrawdossier/og-cover.jpg">
+  <meta property="og:url" content="https://deepfundai.github.io/site-withdrawdossier/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./favicon.ico">
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./"><span class="brand-dot"></span>WithdrawDossier Local</a>
+      <nav class="nav-links">
+        <a class="active" href="./">Interactive Workbench</a>
+        <a href="./eu-2023-2673-guide/">EU 2023/2673 &amp; BGB Guide</a>
+        <a href="./install/">Install Extension</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <span class="pill">100% LOCAL MV3 &middot; ZERO CLOUD UPLOAD &middot; CONNECT-SRC 'NONE'</span>
+      <h1>EU <code>2023/2673 Art. 11a</code>, <code>&sect; 356a</code> &amp; <code>&sect; 312k BGB</code> Button Auditor</h1>
+      <p>Run 12 deterministic frontend DOM checks for the mandatory <strong>19 June 2026</strong> EU withdrawal button (<code>"Vertrag widerrufen"</code> / <code>"Widerruf best&auml;tigen"</code>) and German subscription cancellation button (<code>"Vertr&auml;ge hier k&uuml;ndigen"</code> / <code>"jetzt k&uuml;ndigen"</code>). Export bilingual <strong>EN / DE</strong> white-label A4 PDFs and UTF-8 BOM CSVs offline.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#workbench">Try Interactive Workbench</a>
+        <a class="btn" href="./install/">Install Local MV3 Extension</a>
+        <a class="btn" href="./eu-2023-2673-guide/">Read EU 2023/2673 Guide</a>
+      </div>
+      <div class="notice-banner">
+        <strong>Mandatory Technical Boundary (EN / DE):</strong> Frontend DOM &amp; entry-point reachability technical pre-check ONLY. Does NOT verify backend durable-medium email receipts (<code>Art. 11a(4)</code> / <code>&sect; 356a Abs. 4</code> / <code>&sect; 312k Abs. 4 BGB</code>) and is <strong>NOT legal advice under the German RDG</strong>.
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="workbench" class="card">
+      <h2>Interactive Local EU / BGB Compliance Workbench (5-Page DACH Demo)</h2>
+      <p class="sub">Switch report language between English (EN) and German (DE), inspect the 5-page DACH demo or import a JSON snapshot exported from the MV3 side panel. Zero outbound network calls.</p>
+      <div class="grid-3 mt-18">
+        <label class="field">Report Language (EN / DE)
+          <select id="wbReportLang">
+            <option value="en">English (EN)</option>
+            <option value="de">Deutsch (DE)</option>
+          </select>
+        </label>
+        <label class="field">Statutory Reference Profile
+          <select id="wbRegulatoryProfile">
+            <option value="EU_2023_2673_ART_11A">EU Directive (EU) 2023/2673 (Art. 11a)</option>
+            <option value="DE_BGB_356A">Germany &sect; 356a BGB (Widerrufsbutton)</option>
+            <option value="DE_BGB_312K">Germany &sect; 312k BGB (K&uuml;ndigungsbutton)</option>
+          </select>
+        </label>
+        <label class="field">Import Extension Snapshot JSON<input id="wbImportJson" type="file" accept=".json,application/json"></label>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="val" id="wbPages">0</div><div class="lbl">Audited Pages</div></div>
+        <div class="kpi"><div class="val" id="wbScore">0</div><div class="lbl">Readiness Score</div></div>
+        <div class="kpi"><div class="val" id="wbCritical">0</div><div class="lbl">Critical Findings</div></div>
+        <div class="kpi"><div class="val" id="wbFindings">0</div><div class="lbl">Total Findings</div></div>
+        <div class="kpi"><div class="val" id="wbTierCap">0 / 0</div><div class="lbl">Pages in PDF</div></div>
+      </div>
+      <div class="controls-row">
+        <label><input type="checkbox" id="wbAgencyToggle"> <strong>Preview EU E-Commerce Agency White-Label Tier</strong> (All 5 pages, unwatermarked EN/DE PDF + CSV)</label>
+      </div>
+      <div class="grid-2 mt-18">
+        <label class="field">Agency / QA Consultancy<input id="wbAgencyName" type="text" value="NordStern Digital Compliance QA" maxlength="80"></label>
+        <label class="field">Merchant / Client Storefront<input id="wbClientName" type="text" value="AlpenMarkt Commerce GmbH" maxlength="80"></label>
+        <label class="field">Lead QA Reviewer<input id="wbAuditorName" type="text" value="Lukas Weber, QA Lead" maxlength="60"></label>
+        <label class="field">Contact Email<input id="wbContactEmail" type="email" value="qa-desk@nordstern.example.de" maxlength="100"></label>
+        <label class="field">Brand Primary Color (#RRGGBB)<input id="wbPrimaryHex" type="text" value="#0F5132" maxlength="7"></label>
+      </div>
+      <div class="controls-row mt-18">
+        <label class="field">Optional Agency Logo (PNG/JPEG, &le; 250 KB)<input id="wbLogoFile" type="file" accept="image/png,image/jpeg"></label>
+        <span id="wbLogoName" class="sub"></span>
+        <button id="wbRemoveLogo" class="btn hidden" type="button">Remove Logo</button>
+      </div>
+      <div id="wbBrandErrors" class="status err hidden"></div>
+      <div class="controls-row mt-18">
+        <button id="wbDownloadPdf" class="btn btn-primary" type="button">Export Pre-Flight PDF Dossier (EN/DE)</button>
+        <button id="wbDownloadPageCsv" class="btn btn-amber" type="button">Export Page Matrix CSV</button>
+        <button id="wbDownloadRemCsv" class="btn" type="button">Export Remediation Register CSV</button>
+      </div>
+      <div id="wbStatus" class="status">Ready. Select Free Preview (first 3 pages) or enable Agency White-Label Preview above.</div>
+      <h3 class="mt-18">Offline EU Shop Platform &amp; Statutory Rule Lookup</h3>
+      <div class="controls-row"><input id="wbLookupInput" type="text" placeholder="Search platform or rule (e.g. shopware, shopify, 356a, 312k, WD-09, widerrufen)..."></div>
+      <div id="wbLookupOutput" class="status">Type an EU storefront/billing platform or Art. 11a / &sect; 356a / &sect; 312k rule to query the offline dictionary.</div>
+      <h3 class="mt-18">Audited Storefront &amp; Flow Pages</h3>
+      <div id="wbPagesTable" class="table-wrap"></div>
+      <h3 class="mt-18">Deterministic Compliance Findings <span id="wbFindingsMeta" class="sub"></span></h3>
+      <div id="wbFindingsTable" class="table-wrap"></div>
+    </section>
+    <section class="card">
+      <h2>Pricing &amp; Pre-Launch Commercial Status</h2>
+      <div class="grid-3">
+        <div class="card"><h3>Free Preview</h3><p class="sub">First 3 audited pages, watermarked EN/DE PDF report, full on-screen findings, CSV locked.</p></div>
+        <div class="card"><h3>Solo Merchant &middot; $39 one-time</h3><p class="sub">Unlimited local pages, clean unwatermarked EN/DE PDF &amp; UTF-8 BOM CSV exports. Checkout disabled in v1.0.1 pre-launch.</p></div>
+        <div class="card"><h3>EU Agency White-Label &middot; $59 one-time</h3><p class="sub">Custom agency/client/reviewer branding, PNG/JPEG logo, unlimited multi-shop batches. Checkout disabled in v1.0.1 pre-launch.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap">WithdrawDossier Local v1.0.1 &middot; Frontend DOM Technical Pre-Check Only &middot; NOT Legal Advice under the German RDG.</div></footer>
+  <script src="./vendor/pdf-lib.min.js"></script>
+  <script type="module" src="./site.js"></script>
+</body>
+</html>
